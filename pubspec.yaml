@@ -1,0 +1,49 @@
+name: mboa_prepa
+description: "MboaPrépa IA : assistant de révision hors ligne pour le BEPC, le Probatoire et le Baccalauréat (programmes MINESEC). Frontend de démonstration."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.5.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # Animations
+  flutter_animate: ^4.5.2
+  animations: ^2.2.0
+  lottie: ^3.3.3
+
+  # Donnees locales (profil, progression) et export de la progression
+  shared_preferences: ^2.5.6
+  path_provider: ^2.1.6
+  share_plus: ^12.0.2
+  intl: any
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/lottie/
+    - assets/brand/
+  fonts:
+    - family: Jakarta
+      fonts:
+        - asset: assets/fonts/PlusJakartaSans-400.ttf
+          weight: 400
+        - asset: assets/fonts/PlusJakartaSans-500.ttf
+          weight: 500
+        - asset: assets/fonts/PlusJakartaSans-600.ttf
+          weight: 600
+        - asset: assets/fonts/PlusJakartaSans-700.ttf
+          weight: 700
+        - asset: assets/fonts/PlusJakartaSans-800.ttf
+          weight: 800
