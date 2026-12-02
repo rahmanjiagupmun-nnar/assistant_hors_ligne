@@ -41,6 +41,12 @@ flutter pub get
 flutter run
 ```
 
+Après un clone, seuls les fichiers locaux générés ou les secrets ne sont pas
+présents. `flutter pub get` recrée les dépendances Dart. Android Studio peut
+créer `android/local.properties` pour indiquer le chemin du SDK Flutter. Le
+débogage et la génération d'un APK debug ne nécessitent pas
+`android/key.properties`.
+
 Pour choisir un appareil ou un émulateur précis :
 
 ```bash

@@ -37,18 +37,33 @@ android {
         versionName = flutter.versionName
     }
 
+    val releaseStoreFile = keyProps.getProperty("storeFile")
+    val releaseStorePassword = keyProps.getProperty("storePassword")
+    val releaseKeyAlias = keyProps.getProperty("keyAlias")
+    val releaseKeyPassword = keyProps.getProperty("keyPassword")
+    val hasReleaseSigning = listOf(
+        releaseStoreFile,
+        releaseStorePassword,
+        releaseKeyAlias,
+        releaseKeyPassword,
+    ).all { !it.isNullOrBlank() }
+
     signingConfigs {
-        create("release") {
-            storeFile = rootProject.file(keyProps["storeFile"] as String)
-            storePassword = keyProps["storePassword"] as String
-            keyAlias = keyProps["keyAlias"] as String
-            keyPassword = keyProps["keyPassword"] as String
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = rootProject.file(releaseStoreFile!!)
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
         }
     }
 
     buildTypes {
         release {
-            signingConfig = signingConfigs.getByName("release")
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
 }
